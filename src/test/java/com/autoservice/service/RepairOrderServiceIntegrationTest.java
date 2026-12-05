@@ -53,7 +53,7 @@ class RepairOrderServiceIntegrationTest {
     private TransactionTemplate transactionTemplate;
 
     @Test
-    void saveAndLoadOrder_persistsInPostgreSQL() {
+    void saveAndLoadOrder_persistsInDB() {
         // Given
         Client client = clientRepository.save(new Client("Integration Test Client"));
         Car car = carRepository.save(new Car("VIN-" + UUID.randomUUID(), "Accord", "Honda", 2021, client));
