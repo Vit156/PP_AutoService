@@ -6,16 +6,22 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.*;
+
 import java.math.BigDecimal;
 import java.util.Objects;
 
 @Entity
 @Table(name = "clients")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@ToString
 public class Client {
     private static final long REPAIRS_PER_DISCOUNT_STEP = 3L;
     private static final long DISCOUNT_PERCENT_PER_STEP = 3L;
     private static final long MAX_LOYALTY_DISCOUNT_PERCENT = 60L;
 
+    @Setter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -24,10 +30,7 @@ public class Client {
     private String name;
 
     @Column(name = "completed_repairs", nullable = false)
-    private long completedRepairs;
-
-    protected Client() {
-    }
+    private long completedRepairs = 0;
 
     public Client(String name) {
         if (name == null || name.isBlank()) {
@@ -55,27 +58,11 @@ public class Client {
         return BigDecimal.valueOf(discount);
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Client name cannot be null or empty");
         }
         this.name = name;
-    }
-
-    public long getCompletedRepairs() {
-        return completedRepairs;
     }
 
     @Override

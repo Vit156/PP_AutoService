@@ -11,11 +11,18 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.*;
+
 import java.math.BigDecimal;
 import java.util.Objects;
 
 @Entity
 @Table(name = "jobs")
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@ToString(exclude = "serviceOrder")
+
 public class Job {
 
     @Id
@@ -43,8 +50,6 @@ public class Job {
     @JoinColumn(name = "service_order_id")
     private ServiceOrder serviceOrder;
 
-    protected Job() {
-    }
 
     public Job(String name, Specialization specialization, BigDecimal workCost, BigDecimal partsCost) {
         if (name == null || name.isBlank()) {
@@ -85,62 +90,6 @@ public class Job {
 
     public BigDecimal getTotalCost() {
         return workCost.add(partsCost);
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public JobStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(JobStatus status) {
-        this.status = status;
-    }
-
-    public Specialization getSpecialization() {
-        return specialization;
-    }
-
-    public void setSpecialization(Specialization specialization) {
-        this.specialization = specialization;
-    }
-
-    public BigDecimal getWorkCost() {
-        return workCost;
-    }
-
-    public void setWorkCost(BigDecimal workCost) {
-        this.workCost = workCost;
-    }
-
-    public BigDecimal getPartsCost() {
-        return partsCost;
-    }
-
-    public void setPartsCost(BigDecimal partsCost) {
-        this.partsCost = partsCost;
-    }
-
-    public ServiceOrder getServiceOrder() {
-        return serviceOrder;
-    }
-
-    public void setServiceOrder(ServiceOrder serviceOrder) {
-        this.serviceOrder = serviceOrder;
     }
 
     @Override

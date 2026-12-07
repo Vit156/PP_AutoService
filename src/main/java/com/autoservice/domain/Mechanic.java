@@ -12,6 +12,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
+import lombok.*;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -19,8 +21,13 @@ import java.util.Objects;
 
 @Entity
 @Table(name = "mechanics")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@ToString
+
 public class Mechanic {
 
+    @Setter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -31,14 +38,15 @@ public class Mechanic {
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "mechanic_specializations", joinColumns = @JoinColumn(name = "mechanic_id"))
     @Enumerated(EnumType.STRING)
+
     @Column(name = "specialization", nullable = false, length = 50)
     private List<Specialization> specialization = new ArrayList<>();
 
     @Column(name = "is_available", nullable = false)
-    private boolean isAvailable;
+    @Setter
+    private boolean isAvailable = true;
 
-    protected Mechanic() {
-    }
+
 
     public Mechanic(String name, List<Specialization> specialization) {
         if (name == null || name.isBlank()) {
@@ -49,7 +57,6 @@ public class Mechanic {
         }
         this.name = name;
         this.specialization = new ArrayList<>(specialization);
-        this.isAvailable = true;
     }
 
     public Mechanic(Long id, String name, List<Specialization> specialization) {
@@ -68,32 +75,8 @@ public class Mechanic {
         isAvailable = true;
     }
 
-    public boolean isAvailable() {
-        return isAvailable;
-    }
-
-    public boolean getAvailable() {
-        return isAvailable;
-    }
-
-    public void setAvailable(boolean available) {
-        isAvailable = available;
-    }
-
     public boolean hasSpecialization(Specialization targetSpecialization) {
         return targetSpecialization != null && this.specialization.contains(targetSpecialization);
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
     }
 
     public void setName(String name) {

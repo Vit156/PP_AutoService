@@ -1,0 +1,11 @@
+com\autoservice\repository\CarRepository.class
+com\autoservice\domain\TaxiCompany.class
+com\autoservice\service\AutoService.class
+com\autoservice\demo\CarServiceDemo.class
+com\autoservice\domain\ServiceOrder.class
+com\autoservice\service\RepairOrderService.class
+com\autoservice\domain\Mechanic.class
+com\autoservice\domain\Job.class
+com\autoservice\domain\JobStatus.class
+com\autoservice\repository\MechanicRepository.class
+com\autoservice\repository\RepairOrderRepository.class

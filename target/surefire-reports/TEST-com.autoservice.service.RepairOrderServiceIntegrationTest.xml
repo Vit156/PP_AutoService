@@ -1,75 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.autoservice.service.RepairOrderServiceIntegrationTest" time="7.783" tests="4" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.autoservice.service.RepairOrderServiceIntegrationTest" time="6.874" tests="4" errors="0" skipped="0" failures="0">
   <properties>
-    <property name="java.specification.version" value="21"/>
+    <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
     <property name="sun.jnu.encoding" value="Cp1251"/>
-    <property name="java.class.path" value="C:\Users\malev\IdeaProjects\Lab_1\target\test-classes;C:\Users\malev\IdeaProjects\Lab_1\target\classes;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\3.4.1\spring-boot-starter-data-jpa-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter\3.4.1\spring-boot-starter-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot\3.4.1\spring-boot-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.4.1\spring-boot-autoconfigure-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.4.1\spring-boot-starter-logging-3.4.1.jar;C:\Users\malev\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\malev\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\malev\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;C:\Users\malev\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\malev\.m2\repository\org\slf4j\jul-to-slf4j\2.0.16\jul-to-slf4j-2.0.16.jar;C:\Users\malev\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\malev\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.4.1\spring-boot-starter-jdbc-3.4.1.jar;C:\Users\malev\.m2\repository\com\zaxxer\HikariCP\5.1.0\HikariCP-5.1.0.jar;C:\Users\malev\.m2\repository\org\springframework\spring-jdbc\6.2.1\spring-jdbc-6.2.1.jar;C:\Users\malev\.m2\repository\org\hibernate\orm\hibernate-core\6.6.4.Final\hibernate-core-6.6.4.Final.jar;C:\Users\malev\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.1.0\jakarta.persistence-api-3.1.0.jar;C:\Users\malev\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\malev\.m2\repository\org\jboss\logging\jboss-logging\3.6.1.Final\jboss-logging-3.6.1.Final.jar;C:\Users\malev\.m2\repository\org\hibernate\common\hibernate-commons-annotations\7.0.3.Final\hibernate-commons-annotations-7.0.3.Final.jar;C:\Users\malev\.m2\repository\io\smallrye\jandex\3.2.0\jandex-3.2.0.jar;C:\Users\malev\.m2\repository\com\fasterxml\classmate\1.7.0\classmate-1.7.0.jar;C:\Users\malev\.m2\repository\net\bytebuddy\byte-buddy\1.15.11\byte-buddy-1.15.11.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.5\jaxb-runtime-4.0.5.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.5\jaxb-core-4.0.5.jar;C:\Users\malev\.m2\repository\org\eclipse\angus\angus-activation\2.0.2\angus-activation-2.0.2.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\txw2\4.0.5\txw2-4.0.5.jar;C:\Users\malev\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\malev\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\malev\.m2\repository\org\antlr\antlr4-runtime\4.13.0\antlr4-runtime-4.13.0.jar;C:\Users\malev\.m2\repository\org\springframework\data\spring-data-jpa\3.4.1\spring-data-jpa-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\data\spring-data-commons\3.4.1\spring-data-commons-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-orm\6.2.1\spring-orm-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-context\6.2.1\spring-context-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-expression\6.2.1\spring-expression-6.2.1.jar;C:\Users\malev\.m2\repository\io\micrometer\micrometer-observation\1.14.2\micrometer-observation-1.14.2.jar;C:\Users\malev\.m2\repository\io\micrometer\micrometer-commons\1.14.2\micrometer-commons-1.14.2.jar;C:\Users\malev\.m2\repository\org\springframework\spring-aop\6.2.1\spring-aop-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-tx\6.2.1\spring-tx-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-beans\6.2.1\spring-beans-6.2.1.jar;C:\Users\malev\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\malev\.m2\repository\org\springframework\spring-aspects\6.2.1\spring-aspects-6.2.1.jar;C:\Users\malev\.m2\repository\org\aspectj\aspectjweaver\1.9.22.1\aspectjweaver-1.9.22.1.jar;C:\Users\malev\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\malev\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\malev\.m2\repository\org\flywaydb\flyway-core\10.20.1\flyway-core-10.20.1.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-toml\2.18.2\jackson-dataformat-toml-2.18.2.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\malev\.m2\repository\org\flywaydb\flyway-database-postgresql\10.20.1\flyway-database-postgresql-10.20.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.4.1\spring-boot-starter-test-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-test\3.4.1\spring-boot-test-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.4.1\spring-boot-test-autoconfigure-3.4.1.jar;C:\Users\malev\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\malev\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\malev\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\malev\.m2\repository\net\minidev\json-smart\2.5.1\json-smart-2.5.1.jar;C:\Users\malev\.m2\repository\net\minidev\accessors-smart\2.5.1\accessors-smart-2.5.1.jar;C:\Users\malev\.m2\repository\org\ow2\asm\asm\9.6\asm-9.6.jar;C:\Users\malev\.m2\repository\org\assertj\assertj-core\3.26.3\assertj-core-3.26.3.jar;C:\Users\malev\.m2\repository\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;C:\Users\malev\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\malev\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\malev\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\malev\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\malev\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\malev\.m2\repository\org\mockito\mockito-core\5.14.2\mockito-core-5.14.2.jar;C:\Users\malev\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar;C:\Users\malev\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\malev\.m2\repository\org\mockito\mockito-junit-jupiter\5.14.2\mockito-junit-jupiter-5.14.2.jar;C:\Users\malev\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\malev\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-core\6.2.1\spring-core-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-jcl\6.2.1\spring-jcl-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-test\6.2.1\spring-test-6.2.1.jar;C:\Users\malev\.m2\repository\org\xmlunit\xmlunit-core\2.10.0\xmlunit-core-2.10.0.jar;"/>
-    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="java.class.path" value="C:\Users\malev\IdeaProjects\Lab_1\target\test-classes;C:\Users\malev\IdeaProjects\Lab_1\target\classes;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\4.0.0\spring-boot-starter-data-jpa-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter\4.0.0\spring-boot-starter-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.0.0\spring-boot-starter-logging-4.0.0.jar;C:\Users\malev\.m2\repository\ch\qos\logback\logback-classic\1.5.21\logback-classic-1.5.21.jar;C:\Users\malev\.m2\repository\ch\qos\logback\logback-core\1.5.21\logback-core-1.5.21.jar;C:\Users\malev\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.25.2\log4j-to-slf4j-2.25.2.jar;C:\Users\malev\.m2\repository\org\apache\logging\log4j\log4j-api\2.25.2\log4j-api-2.25.2.jar;C:\Users\malev\.m2\repository\org\slf4j\jul-to-slf4j\2.0.17\jul-to-slf4j-2.0.17.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.0.0\spring-boot-autoconfigure-4.0.0.jar;C:\Users\malev\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar;C:\Users\malev\.m2\repository\org\yaml\snakeyaml\2.5\snakeyaml-2.5.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\4.0.0\spring-boot-starter-jdbc-4.0.0.jar;C:\Users\malev\.m2\repository\com\zaxxer\HikariCP\7.0.2\HikariCP-7.0.2.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-data-jpa\4.0.0\spring-boot-data-jpa-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-data-commons\4.0.0\spring-boot-data-commons-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-persistence\4.0.0\spring-boot-persistence-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\data\spring-data-commons\4.0.0\spring-data-commons-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-hibernate\4.0.0\spring-boot-hibernate-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-jpa\4.0.0\spring-boot-jpa-4.0.0.jar;C:\Users\malev\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.2.0\jakarta.persistence-api-3.2.0.jar;C:\Users\malev\.m2\repository\org\hibernate\orm\hibernate-core\7.1.8.Final\hibernate-core-7.1.8.Final.jar;C:\Users\malev\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\malev\.m2\repository\org\jboss\logging\jboss-logging\3.6.1.Final\jboss-logging-3.6.1.Final.jar;C:\Users\malev\.m2\repository\org\hibernate\models\hibernate-models\1.0.1\hibernate-models-1.0.1.jar;C:\Users\malev\.m2\repository\com\fasterxml\classmate\1.7.1\classmate-1.7.1.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.6\jaxb-runtime-4.0.6.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.6\jaxb-core-4.0.6.jar;C:\Users\malev\.m2\repository\org\eclipse\angus\angus-activation\2.0.3\angus-activation-2.0.3.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\txw2\4.0.6\txw2-4.0.6.jar;C:\Users\malev\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\malev\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-orm\7.0.1\spring-orm-7.0.1.jar;C:\Users\malev\.m2\repository\org\springframework\data\spring-data-jpa\4.0.0\spring-data-jpa-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\spring-context\7.0.1\spring-context-7.0.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-expression\7.0.1\spring-expression-7.0.1.jar;C:\Users\malev\.m2\repository\io\micrometer\micrometer-observation\1.16.0\micrometer-observation-1.16.0.jar;C:\Users\malev\.m2\repository\io\micrometer\micrometer-commons\1.16.0\micrometer-commons-1.16.0.jar;C:\Users\malev\.m2\repository\org\springframework\spring-aop\7.0.1\spring-aop-7.0.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-tx\7.0.1\spring-tx-7.0.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-beans\7.0.1\spring-beans-7.0.1.jar;C:\Users\malev\.m2\repository\org\antlr\antlr4-runtime\4.13.2\antlr4-runtime-4.13.2.jar;C:\Users\malev\.m2\repository\org\springframework\spring-aspects\7.0.1\spring-aspects-7.0.1.jar;C:\Users\malev\.m2\repository\org\aspectj\aspectjweaver\1.9.25\aspectjweaver-1.9.25.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-jdbc\4.0.0\spring-boot-jdbc-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot\4.0.0\spring-boot-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-sql\4.0.0\spring-boot-sql-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-transaction\4.0.0\spring-boot-transaction-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\spring-jdbc\7.0.1\spring-jdbc-7.0.1.jar;C:\Users\malev\.m2\repository\org\postgresql\postgresql\42.7.8\postgresql-42.7.8.jar;C:\Users\malev\.m2\repository\org\checkerframework\checker-qual\3.49.5\checker-qual-3.49.5.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-flyway\4.0.0\spring-boot-starter-flyway-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-flyway\4.0.0\spring-boot-flyway-4.0.0.jar;C:\Users\malev\.m2\repository\org\flywaydb\flyway-database-postgresql\11.14.1\flyway-database-postgresql-11.14.1.jar;C:\Users\malev\.m2\repository\org\flywaydb\flyway-core\11.14.1\flyway-core-11.14.1.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.20.1\jackson-databind-2.20.1.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.20\jackson-annotations-2.20.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.20.1\jackson-core-2.20.1.jar;C:\Users\malev\.m2\repository\org\projectlombok\lombok\1.18.42\lombok-1.18.42.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-test\4.0.0\spring-boot-starter-test-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-test\4.0.0\spring-boot-test-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\4.0.0\spring-boot-test-autoconfigure-4.0.0.jar;C:\Users\malev\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\malev\.m2\repository\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar;C:\Users\malev\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.4\jakarta.xml.bind-api-4.0.4.jar;C:\Users\malev\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\Users\malev\.m2\repository\net\minidev\json-smart\2.6.0\json-smart-2.6.0.jar;C:\Users\malev\.m2\repository\net\minidev\accessors-smart\2.6.0\accessors-smart-2.6.0.jar;C:\Users\malev\.m2\repository\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;C:\Users\malev\.m2\repository\org\assertj\assertj-core\3.27.6\assertj-core-3.27.6.jar;C:\Users\malev\.m2\repository\net\bytebuddy\byte-buddy\1.17.8\byte-buddy-1.17.8.jar;C:\Users\malev\.m2\repository\org\awaitility\awaitility\4.3.0\awaitility-4.3.0.jar;C:\Users\malev\.m2\repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter\6.0.1\junit-jupiter-6.0.1.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.0.1\junit-jupiter-api-6.0.1.jar;C:\Users\malev\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\malev\.m2\repository\org\junit\platform\junit-platform-commons\6.0.1\junit-platform-commons-6.0.1.jar;C:\Users\malev\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.0.1\junit-jupiter-params-6.0.1.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.0.1\junit-jupiter-engine-6.0.1.jar;C:\Users\malev\.m2\repository\org\junit\platform\junit-platform-engine\6.0.1\junit-platform-engine-6.0.1.jar;C:\Users\malev\.m2\repository\org\mockito\mockito-core\5.20.0\mockito-core-5.20.0.jar;C:\Users\malev\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar;C:\Users\malev\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\malev\.m2\repository\org\mockito\mockito-junit-jupiter\5.20.0\mockito-junit-jupiter-5.20.0.jar;C:\Users\malev\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\malev\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-core\7.0.1\spring-core-7.0.1.jar;C:\Users\malev\.m2\repository\commons-logging\commons-logging\1.3.5\commons-logging-1.3.5.jar;C:\Users\malev\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\spring-test\7.0.1\spring-test-7.0.1.jar;C:\Users\malev\.m2\repository\org\xmlunit\xmlunit-core\2.10.4\xmlunit-core-2.10.4.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
     <property name="sun.arch.data.model" value="64"/>
     <property name="user.variant" value=""/>
-    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
     <property name="user.timezone" value="Europe/Kiev"/>
     <property name="org.jboss.logging.provider" value="slf4j"/>
     <property name="os.name" value="Windows 11"/>
-    <property name="java.vm.specification.version" value="21"/>
-    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="java.vm.specification.version" value="25"/>
     <property name="user.country" value="UA"/>
-    <property name="sun.boot.library.path" value="C:\Users\malev\.jdks\graalvm-jdk-21.0.7\bin"/>
-    <property name="sun.java.command" value="C:\Users\malev\AppData\Local\Temp\surefire10655157566539104785\surefirebooter-20261122212121784_3.jar C:\Users\malev\AppData\Local\Temp\surefire10655157566539104785 2026-11-22T21-21-19_850-jvmRun1 surefire-20261122212121784_1tmp surefire_0-20261122212121784_2tmp"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="C:\Users\malev\.jdks\EclipseTemurinJDK-25\bin"/>
+    <property name="sun.java.command" value="C:\Users\malev\AppData\Local\Temp\surefire3711075223876820166\surefirebooter-20261207014926507_3.jar C:\Users\malev\AppData\Local\Temp\surefire3711075223876820166 2026-12-07T01-49-24_911-jvmRun1 surefire-20261207014926507_1tmp surefire_0-20261207014926507_2tmp"/>
     <property name="jdk.debug" value="release"/>
-    <property name="surefire.test.class.path" value="C:\Users\malev\IdeaProjects\Lab_1\target\test-classes;C:\Users\malev\IdeaProjects\Lab_1\target\classes;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\3.4.1\spring-boot-starter-data-jpa-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter\3.4.1\spring-boot-starter-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot\3.4.1\spring-boot-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.4.1\spring-boot-autoconfigure-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.4.1\spring-boot-starter-logging-3.4.1.jar;C:\Users\malev\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\malev\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\malev\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;C:\Users\malev\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\malev\.m2\repository\org\slf4j\jul-to-slf4j\2.0.16\jul-to-slf4j-2.0.16.jar;C:\Users\malev\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\malev\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.4.1\spring-boot-starter-jdbc-3.4.1.jar;C:\Users\malev\.m2\repository\com\zaxxer\HikariCP\5.1.0\HikariCP-5.1.0.jar;C:\Users\malev\.m2\repository\org\springframework\spring-jdbc\6.2.1\spring-jdbc-6.2.1.jar;C:\Users\malev\.m2\repository\org\hibernate\orm\hibernate-core\6.6.4.Final\hibernate-core-6.6.4.Final.jar;C:\Users\malev\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.1.0\jakarta.persistence-api-3.1.0.jar;C:\Users\malev\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\malev\.m2\repository\org\jboss\logging\jboss-logging\3.6.1.Final\jboss-logging-3.6.1.Final.jar;C:\Users\malev\.m2\repository\org\hibernate\common\hibernate-commons-annotations\7.0.3.Final\hibernate-commons-annotations-7.0.3.Final.jar;C:\Users\malev\.m2\repository\io\smallrye\jandex\3.2.0\jandex-3.2.0.jar;C:\Users\malev\.m2\repository\com\fasterxml\classmate\1.7.0\classmate-1.7.0.jar;C:\Users\malev\.m2\repository\net\bytebuddy\byte-buddy\1.15.11\byte-buddy-1.15.11.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.5\jaxb-runtime-4.0.5.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.5\jaxb-core-4.0.5.jar;C:\Users\malev\.m2\repository\org\eclipse\angus\angus-activation\2.0.2\angus-activation-2.0.2.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\txw2\4.0.5\txw2-4.0.5.jar;C:\Users\malev\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\malev\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\malev\.m2\repository\org\antlr\antlr4-runtime\4.13.0\antlr4-runtime-4.13.0.jar;C:\Users\malev\.m2\repository\org\springframework\data\spring-data-jpa\3.4.1\spring-data-jpa-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\data\spring-data-commons\3.4.1\spring-data-commons-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-orm\6.2.1\spring-orm-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-context\6.2.1\spring-context-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-expression\6.2.1\spring-expression-6.2.1.jar;C:\Users\malev\.m2\repository\io\micrometer\micrometer-observation\1.14.2\micrometer-observation-1.14.2.jar;C:\Users\malev\.m2\repository\io\micrometer\micrometer-commons\1.14.2\micrometer-commons-1.14.2.jar;C:\Users\malev\.m2\repository\org\springframework\spring-aop\6.2.1\spring-aop-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-tx\6.2.1\spring-tx-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-beans\6.2.1\spring-beans-6.2.1.jar;C:\Users\malev\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\malev\.m2\repository\org\springframework\spring-aspects\6.2.1\spring-aspects-6.2.1.jar;C:\Users\malev\.m2\repository\org\aspectj\aspectjweaver\1.9.22.1\aspectjweaver-1.9.22.1.jar;C:\Users\malev\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\malev\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\malev\.m2\repository\org\flywaydb\flyway-core\10.20.1\flyway-core-10.20.1.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-toml\2.18.2\jackson-dataformat-toml-2.18.2.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.2\jackson-datatype-jsr310-2.18.2.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\malev\.m2\repository\org\flywaydb\flyway-database-postgresql\10.20.1\flyway-database-postgresql-10.20.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.4.1\spring-boot-starter-test-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-test\3.4.1\spring-boot-test-3.4.1.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.4.1\spring-boot-test-autoconfigure-3.4.1.jar;C:\Users\malev\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\malev\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\malev\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\malev\.m2\repository\net\minidev\json-smart\2.5.1\json-smart-2.5.1.jar;C:\Users\malev\.m2\repository\net\minidev\accessors-smart\2.5.1\accessors-smart-2.5.1.jar;C:\Users\malev\.m2\repository\org\ow2\asm\asm\9.6\asm-9.6.jar;C:\Users\malev\.m2\repository\org\assertj\assertj-core\3.26.3\assertj-core-3.26.3.jar;C:\Users\malev\.m2\repository\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;C:\Users\malev\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\malev\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\malev\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\malev\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\malev\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\malev\.m2\repository\org\mockito\mockito-core\5.14.2\mockito-core-5.14.2.jar;C:\Users\malev\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar;C:\Users\malev\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\malev\.m2\repository\org\mockito\mockito-junit-jupiter\5.14.2\mockito-junit-jupiter-5.14.2.jar;C:\Users\malev\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\malev\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-core\6.2.1\spring-core-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-jcl\6.2.1\spring-jcl-6.2.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-test\6.2.1\spring-test-6.2.1.jar;C:\Users\malev\.m2\repository\org\xmlunit\xmlunit-core\2.10.0\xmlunit-core-2.10.0.jar;"/>
+    <property name="surefire.test.class.path" value="C:\Users\malev\IdeaProjects\Lab_1\target\test-classes;C:\Users\malev\IdeaProjects\Lab_1\target\classes;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\4.0.0\spring-boot-starter-data-jpa-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter\4.0.0\spring-boot-starter-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.0.0\spring-boot-starter-logging-4.0.0.jar;C:\Users\malev\.m2\repository\ch\qos\logback\logback-classic\1.5.21\logback-classic-1.5.21.jar;C:\Users\malev\.m2\repository\ch\qos\logback\logback-core\1.5.21\logback-core-1.5.21.jar;C:\Users\malev\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.25.2\log4j-to-slf4j-2.25.2.jar;C:\Users\malev\.m2\repository\org\apache\logging\log4j\log4j-api\2.25.2\log4j-api-2.25.2.jar;C:\Users\malev\.m2\repository\org\slf4j\jul-to-slf4j\2.0.17\jul-to-slf4j-2.0.17.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.0.0\spring-boot-autoconfigure-4.0.0.jar;C:\Users\malev\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar;C:\Users\malev\.m2\repository\org\yaml\snakeyaml\2.5\snakeyaml-2.5.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\4.0.0\spring-boot-starter-jdbc-4.0.0.jar;C:\Users\malev\.m2\repository\com\zaxxer\HikariCP\7.0.2\HikariCP-7.0.2.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-data-jpa\4.0.0\spring-boot-data-jpa-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-data-commons\4.0.0\spring-boot-data-commons-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-persistence\4.0.0\spring-boot-persistence-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\data\spring-data-commons\4.0.0\spring-data-commons-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-hibernate\4.0.0\spring-boot-hibernate-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-jpa\4.0.0\spring-boot-jpa-4.0.0.jar;C:\Users\malev\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.2.0\jakarta.persistence-api-3.2.0.jar;C:\Users\malev\.m2\repository\org\hibernate\orm\hibernate-core\7.1.8.Final\hibernate-core-7.1.8.Final.jar;C:\Users\malev\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\malev\.m2\repository\org\jboss\logging\jboss-logging\3.6.1.Final\jboss-logging-3.6.1.Final.jar;C:\Users\malev\.m2\repository\org\hibernate\models\hibernate-models\1.0.1\hibernate-models-1.0.1.jar;C:\Users\malev\.m2\repository\com\fasterxml\classmate\1.7.1\classmate-1.7.1.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.6\jaxb-runtime-4.0.6.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.6\jaxb-core-4.0.6.jar;C:\Users\malev\.m2\repository\org\eclipse\angus\angus-activation\2.0.3\angus-activation-2.0.3.jar;C:\Users\malev\.m2\repository\org\glassfish\jaxb\txw2\4.0.6\txw2-4.0.6.jar;C:\Users\malev\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\malev\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-orm\7.0.1\spring-orm-7.0.1.jar;C:\Users\malev\.m2\repository\org\springframework\data\spring-data-jpa\4.0.0\spring-data-jpa-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\spring-context\7.0.1\spring-context-7.0.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-expression\7.0.1\spring-expression-7.0.1.jar;C:\Users\malev\.m2\repository\io\micrometer\micrometer-observation\1.16.0\micrometer-observation-1.16.0.jar;C:\Users\malev\.m2\repository\io\micrometer\micrometer-commons\1.16.0\micrometer-commons-1.16.0.jar;C:\Users\malev\.m2\repository\org\springframework\spring-aop\7.0.1\spring-aop-7.0.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-tx\7.0.1\spring-tx-7.0.1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-beans\7.0.1\spring-beans-7.0.1.jar;C:\Users\malev\.m2\repository\org\antlr\antlr4-runtime\4.13.2\antlr4-runtime-4.13.2.jar;C:\Users\malev\.m2\repository\org\springframework\spring-aspects\7.0.1\spring-aspects-7.0.1.jar;C:\Users\malev\.m2\repository\org\aspectj\aspectjweaver\1.9.25\aspectjweaver-1.9.25.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-jdbc\4.0.0\spring-boot-jdbc-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot\4.0.0\spring-boot-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-sql\4.0.0\spring-boot-sql-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-transaction\4.0.0\spring-boot-transaction-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\spring-jdbc\7.0.1\spring-jdbc-7.0.1.jar;C:\Users\malev\.m2\repository\org\postgresql\postgresql\42.7.8\postgresql-42.7.8.jar;C:\Users\malev\.m2\repository\org\checkerframework\checker-qual\3.49.5\checker-qual-3.49.5.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-flyway\4.0.0\spring-boot-starter-flyway-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-flyway\4.0.0\spring-boot-flyway-4.0.0.jar;C:\Users\malev\.m2\repository\org\flywaydb\flyway-database-postgresql\11.14.1\flyway-database-postgresql-11.14.1.jar;C:\Users\malev\.m2\repository\org\flywaydb\flyway-core\11.14.1\flyway-core-11.14.1.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.20.1\jackson-databind-2.20.1.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.20\jackson-annotations-2.20.jar;C:\Users\malev\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.20.1\jackson-core-2.20.1.jar;C:\Users\malev\.m2\repository\org\projectlombok\lombok\1.18.42\lombok-1.18.42.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-starter-test\4.0.0\spring-boot-starter-test-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-test\4.0.0\spring-boot-test-4.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\4.0.0\spring-boot-test-autoconfigure-4.0.0.jar;C:\Users\malev\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\malev\.m2\repository\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar;C:\Users\malev\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.4\jakarta.xml.bind-api-4.0.4.jar;C:\Users\malev\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\Users\malev\.m2\repository\net\minidev\json-smart\2.6.0\json-smart-2.6.0.jar;C:\Users\malev\.m2\repository\net\minidev\accessors-smart\2.6.0\accessors-smart-2.6.0.jar;C:\Users\malev\.m2\repository\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;C:\Users\malev\.m2\repository\org\assertj\assertj-core\3.27.6\assertj-core-3.27.6.jar;C:\Users\malev\.m2\repository\net\bytebuddy\byte-buddy\1.17.8\byte-buddy-1.17.8.jar;C:\Users\malev\.m2\repository\org\awaitility\awaitility\4.3.0\awaitility-4.3.0.jar;C:\Users\malev\.m2\repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter\6.0.1\junit-jupiter-6.0.1.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.0.1\junit-jupiter-api-6.0.1.jar;C:\Users\malev\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\malev\.m2\repository\org\junit\platform\junit-platform-commons\6.0.1\junit-platform-commons-6.0.1.jar;C:\Users\malev\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.0.1\junit-jupiter-params-6.0.1.jar;C:\Users\malev\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.0.1\junit-jupiter-engine-6.0.1.jar;C:\Users\malev\.m2\repository\org\junit\platform\junit-platform-engine\6.0.1\junit-platform-engine-6.0.1.jar;C:\Users\malev\.m2\repository\org\mockito\mockito-core\5.20.0\mockito-core-5.20.0.jar;C:\Users\malev\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar;C:\Users\malev\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\malev\.m2\repository\org\mockito\mockito-junit-jupiter\5.20.0\mockito-junit-jupiter-5.20.0.jar;C:\Users\malev\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\malev\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\malev\.m2\repository\org\springframework\spring-core\7.0.1\spring-core-7.0.1.jar;C:\Users\malev\.m2\repository\commons-logging\commons-logging\1.3.5\commons-logging-1.3.5.jar;C:\Users\malev\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\malev\.m2\repository\org\springframework\spring-test\7.0.1\spring-test-7.0.1.jar;C:\Users\malev\.m2\repository\org\xmlunit\xmlunit-core\2.10.4\xmlunit-core-2.10.4.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
     <property name="user.home" value="C:\Users\malev"/>
     <property name="user.language" value="uk"/>
     <property name="java.specification.vendor" value="Oracle Corporation"/>
-    <property name="java.version.date" value="2025-04-15"/>
-    <property name="java.home" value="C:\Users\malev\.jdks\graalvm-jdk-21.0.7"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\Users\malev\.jdks\EclipseTemurinJDK-25"/>
     <property name="file.separator" value="\"/>
     <property name="basedir" value="C:\Users\malev\IdeaProjects\Lab_1"/>
+    <property name="style.color" value="always"/>
     <property name="java.vm.compressedOopsMode" value="Zero based"/>
-    <property name="jdk.internal.vm.ci.enabled" value="true"/>
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="FILE_LOG_CHARSET" value="UTF-8"/>
     <property name="java.awt.headless" value="true"/>
-    <property name="surefire.real.class.path" value="C:\Users\malev\AppData\Local\Temp\surefire10655157566539104785\surefirebooter-20261122212121784_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\malev\AppData\Local\Temp\surefire3711075223876820166\surefirebooter-20261207014926507_3.jar"/>
     <property name="user.script" value=""/>
     <property name="polyglot.engine.WarnInterpreterOnly" value="false"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
-    <property name="java.runtime.version" value="21.0.7+8-LTS-jvmci-23.1-b60"/>
+    <property name="java.runtime.version" value="25.0.5.1+2-LTS"/>
     <property name="user.name" value="malev"/>
     <property name="stdout.encoding" value="Cp1251"/>
     <property name="path.separator" value=";"/>
     <property name="os.version" value="10.0"/>
-    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
     <property name="file.encoding" value="UTF-8"/>
-    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
-    <property name="java.vendor.version" value="Oracle GraalVM 21.0.7+8.1"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-25.0.5.1+2"/>
+    <property name="maven.ext.class.path" value="C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.2\plugins\maven-plugin\lib\intellij.maven.rt\maven-event-listener.jar"/>
     <property name="localRepository" value="C:\Users\malev\.m2\repository"/>
-    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
     <property name="java.io.tmpdir" value="C:\Users\malev\AppData\Local\Temp\"/>
+    <property name="idea.version" value="2026.2.2"/>
     <property name="com.zaxxer.hikari.pool_number" value="1"/>
-    <property name="java.version" value="21.0.7"/>
+    <property name="java.version" value="25.0.5.1"/>
     <property name="user.dir" value="C:\Users\malev\IdeaProjects\Lab_1"/>
     <property name="os.arch" value="amd64"/>
+    <property name="jansi.passthrough" value="true"/>
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
-    <property name="PID" value="16804"/>
+    <property name="PID" value="17644"/>
     <property name="sun.os.patch.level" value=""/>
     <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
     <property name="native.encoding" value="Cp1251"/>
-    <property name="java.library.path" value="C:\Users\malev\.jdks\graalvm-jdk-21.0.7\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Users\malev\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe;C:\Users\malev\.jdks\graalvm-jdk-21.0.7\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Program Files\Vagrant\bin;C:\Program Files\GitHub CLI\;C:\Users\malev\.local\bin;C:\Users\malev\AppData\Local\Microsoft\WindowsApps;C:\Users\malev\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.2\bin;C:\Users\malev\AppData\Local\Microsoft\WinGet\Packages\GitHub.Copilot_Microsoft.Winget.Source_8wekyb3d8bbwe;;C:\Users\malev\AppData\Local\github-copilot\jetbrains-terminal\copilot-cli-shim\v1;C:\Users\malev\AppData\Local\copilot\pkg\win32-x64\1.0.114\ripgrep\bin\win32-x64;."/>
+    <property name="java.library.path" value="C:\Users\malev\.jdks\EclipseTemurinJDK-25\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Users\malev\.jdks\EclipseTemurinJDK-25\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Program Files\Vagrant\bin;C:\Program Files\GitHub CLI\;C:\Users\malev\.local\bin;C:\Users\malev\AppData\Local\Microsoft\WindowsApps;C:\Users\malev\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.2\bin;C:\Users\malev\AppData\Local\Microsoft\WinGet\Packages\GitHub.Copilot_Microsoft.Winget.Source_8wekyb3d8bbwe;;."/>
     <property name="java.vm.info" value="mixed mode, sharing"/>
     <property name="stderr.encoding" value="Cp1251"/>
-    <property name="java.vendor" value="Oracle Corporation"/>
-    <property name="java.vm.version" value="21.0.7+8-LTS-jvmci-23.1-b60"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.5.1+2-LTS"/>
+    <property name="stdin.encoding" value="Cp1251"/>
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
-    <property name="java.class.version" value="65.0"/>
+    <property name="maven.repo.local" value="C:\Users\malev\.m2\repository"/>
+    <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="addJobsBatch_whenOneJobIsNull_rollsBackEntireBatch" classname="com.autoservice.service.RepairOrderServiceIntegrationTest" time="0.656">
-    <system-out><![CDATA[21:21:23.884 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.autoservice.service.RepairOrderServiceIntegrationTest]: RepairOrderServiceIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-21:21:24.075 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.autoservice.AutoServiceApplication for test class com.autoservice.service.RepairOrderServiceIntegrationTest
+  <testcase name="addJobsBatch_whenOneJobIsNull_rollsBackEntireBatch" classname="com.autoservice.service.RepairOrderServiceIntegrationTest" time="0.496">
+    <system-out><![CDATA[01:49:28.246 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.autoservice.service.RepairOrderServiceIntegrationTest]: RepairOrderServiceIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:49:28.401 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.autoservice.AutoServiceApplication for test class com.autoservice.service.RepairOrderServiceIntegrationTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -78,34 +83,42 @@
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v3.4.1)
+ :: Spring Boot ::                (v4.0.0)
 
-2026-11-22T21:21:24.626+02:00  INFO 16804 --- [           main] c.a.s.RepairOrderServiceIntegrationTest  : Starting RepairOrderServiceIntegrationTest using Java 21.0.7 with PID 16804 (started by malev in C:\Users\malev\IdeaProjects\Lab_1)
-2026-11-22T21:21:24.627+02:00  INFO 16804 --- [           main] c.a.s.RepairOrderServiceIntegrationTest  : No active profile set, falling back to 1 default profile: "default"
-2026-11-22T21:21:25.239+02:00  INFO 16804 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-22T21:21:25.333+02:00  INFO 16804 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 79 ms. Found 4 JPA repository interfaces.
-2026-11-22T21:21:26.159+02:00  INFO 16804 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-22T21:21:26.661+02:00  INFO 16804 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2dd1086
-2026-11-22T21:21:26.663+02:00  INFO 16804 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-22T21:21:26.721+02:00  INFO 16804 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/autoservice_db (PostgreSQL 17.12)
-2026-11-22T21:21:26.875+02:00  INFO 16804 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.072s)
-2026-11-22T21:21:26.896+02:00  INFO 16804 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2
-2026-11-22T21:21:26.901+02:00  INFO 16804 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
-2026-11-22T21:21:27.064+02:00  INFO 16804 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-11-22T21:21:27.196+02:00  INFO 16804 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.4.Final
-2026-11-22T21:21:27.259+02:00  INFO 16804 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-11-22T21:21:27.760+02:00  INFO 16804 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-22T21:21:27.920+02:00  INFO 16804 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
+2026-12-07T01:49:28.852+02:00  INFO 17644 --- [           main] c.a.s.RepairOrderServiceIntegrationTest  : Starting RepairOrderServiceIntegrationTest using Java 25.0.5.1 with PID 17644 (started by malev in C:\Users\malev\IdeaProjects\Lab_1)
+2026-12-07T01:49:28.853+02:00  INFO 17644 --- [           main] c.a.s.RepairOrderServiceIntegrationTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T01:49:29.437+02:00  INFO 17644 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T01:49:29.519+02:00  INFO 17644 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 69 ms. Found 4 JPA repository interfaces.
+2026-12-07T01:49:30.220+02:00  INFO 17644 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T01:49:30.519+02:00  INFO 17644 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6121a7dd
+2026-12-07T01:49:30.520+02:00  INFO 17644 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T01:49:30.572+02:00  INFO 17644 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/autoservice_db (PostgreSQL 17.12)
+2026-12-07T01:49:30.675+02:00  INFO 17644 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-07T01:49:30.678+02:00  INFO 17644 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.046s)
+2026-12-07T01:49:30.730+02:00  INFO 17644 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-07T01:49:30.849+02:00  INFO 17644 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-07T01:49:30.870+02:00  INFO 17644 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - init schema"
+2026-12-07T01:49:30.951+02:00  INFO 17644 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add version to service orders"
+2026-12-07T01:49:30.963+02:00  INFO 17644 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.068s)
+2026-12-07T01:49:31.136+02:00  INFO 17644 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07T01:49:31.244+02:00  INFO 17644 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 7.1.8.Final
+2026-12-07T01:49:31.953+02:00  INFO 17644 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T01:49:32.078+02:00  INFO 17644 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/autoservice_db]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
 	Database version: 17.12
+	Default catalog/schema: autoservice_db/public
 	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DatasourceConnectionProviderImpl
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-11-22T21:21:29.437+02:00  INFO 16804 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-22T21:21:29.544+02:00  INFO 16804 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-22T21:21:30.129+02:00  INFO 16804 --- [           main] c.a.s.RepairOrderServiceIntegrationTest  : Started RepairOrderServiceIntegrationTest in 5.866 seconds (process running for 7.896)
+2026-12-07T01:49:33.242+02:00  INFO 17644 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T01:49:33.309+02:00  INFO 17644 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T01:49:33.416+02:00  INFO 17644 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07T01:49:33.818+02:00  INFO 17644 --- [           main] c.a.s.RepairOrderServiceIntegrationTest  : Started RepairOrderServiceIntegrationTest in 5.255 seconds (process running for 7.137)
 === Start of Car Service Demo ===
 
 --- Scenario 1: Successful registration of client and car ---
@@ -154,593 +167,7 @@ Hibernate:
         so1_0.version 
     from
         service_orders so1_0
-Hibernate: 
-    select
-        m1_0.id,
-        m1_0.is_available,
-        m1_0.name,
-        s1_0.mechanic_id,
-        s1_0.specialization 
-    from
-        mechanics m1_0 
-    left join
-        mechanic_specializations s1_0 
-            on m1_0.id=s1_0.mechanic_id 
-    where
-        m1_0.id=?
-Hibernate: 
-    select
-        m1_0.id,
-        m1_0.is_available,
-        m1_0.name,
-        s1_0.mechanic_id,
-        s1_0.specialization 
-    from
-        mechanics m1_0 
-    left join
-        mechanic_specializations s1_0 
-            on m1_0.id=s1_0.mechanic_id 
-    where
-        m1_0.id=?
-Hibernate: 
-    select
-        m1_0.id,
-        m1_0.is_available,
-        m1_0.name,
-        s1_0.mechanic_id,
-        s1_0.specialization 
-    from
-        mechanics m1_0 
-    left join
-        mechanic_specializations s1_0 
-            on m1_0.id=s1_0.mechanic_id 
-    where
-        m1_0.id=?
-Hibernate: 
-    select
-        m1_0.id,
-        m1_0.is_available,
-        m1_0.name,
-        s1_0.mechanic_id,
-        s1_0.specialization 
-    from
-        mechanics m1_0 
-    left join
-        mechanic_specializations s1_0 
-            on m1_0.id=s1_0.mechanic_id 
-    where
-        m1_0.id=?
-Hibernate: 
-    select
-        m1_0.id,
-        m1_0.is_available,
-        m1_0.name,
-        s1_0.mechanic_id,
-        s1_0.specialization 
-    from
-        mechanics m1_0 
-    left join
-        mechanic_specializations s1_0 
-            on m1_0.id=s1_0.mechanic_id 
-    where
-        m1_0.id=?
-Hibernate: 
-    select
-        m1_0.id,
-        m1_0.is_available,
-        m1_0.name,
-        s1_0.mechanic_id,
-        s1_0.specialization 
-    from
-        mechanics m1_0 
-    left join
-        mechanic_specializations s1_0 
-            on m1_0.id=s1_0.mechanic_id 
-    where
-        m1_0.id=?
-Hibernate: 
-    select
-        m1_0.id,
-        m1_0.is_available,
-        m1_0.name,
-        s1_0.mechanic_id,
-        s1_0.specialization 
-    from
-        mechanics m1_0 
-    left join
-        mechanic_specializations s1_0 
-            on m1_0.id=s1_0.mechanic_id 
-    where
-        m1_0.id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Hibernate: 
-    select
-        j1_0.service_order_id,
-        j1_0.id,
-        j1_0.name,
-        j1_0.parts_cost,
-        j1_0.specialization,
-        j1_0.status,
-        j1_0.work_cost 
-    from
-        jobs j1_0 
-    where
-        j1_0.service_order_id=?
-Hibernate: 
-    select
-        c1_0.order_id,
-        c1_1.vin_code,
-        c1_1.car_type,
-        c1_1.brand,
-        c1_1.model,
-        c1_1.owner_id,
-        o1_0.id,
-        o1_0.completed_repairs,
-        o1_0.name,
-        c1_1.release_year,
-        c1_1.company_name 
-    from
-        service_order_cars c1_0 
-    join
-        cars c1_1 
-            on c1_1.vin_code=c1_0.car_vin_code 
-    left join
-        clients o1_0 
-            on o1_0.id=c1_1.owner_id 
-    where
-        c1_0.order_id=?
-Previously saved orders in DB: 13
-Loaded Order #1 | Status: COMPLETED
-  Loaded Job: Major Engine Overhaul | Status: COMPLETED
-Loaded Order #2 | Status: COMPLETED
-  Loaded Job: Major Engine Overhaul | Status: COMPLETED
-Loaded Order #3 | Status: COMPLETED
-  Loaded Job: Major Engine Overhaul | Status: COMPLETED
-Loaded Order #4 | Status: DIAGNOSED
-Loaded Order #5 | Status: COMPLETED
-  Loaded Job: Major Engine Overhaul | Status: COMPLETED
-Loaded Order #6 | Status: DIAGNOSED
-Loaded Order #10 | Status: COMPLETED
-  Loaded Job: Major Engine Overhaul | Status: COMPLETED
-Loaded Order #11 | Status: DIAGNOSED
-Loaded Order #15 | Status: COMPLETED
-  Loaded Job: Major Engine Overhaul | Status: COMPLETED
-Loaded Order #16 | Status: DIAGNOSED
-Loaded Order #21 | Status: COMPLETED
-  Loaded Job: Major Engine Overhaul | Status: COMPLETED
-Loaded Order #22 | Status: DIAGNOSED
-Loaded Order #23 | Status: DIAGNOSED
+Previously saved orders in DB: 0
 
 --- Scenario 12: PostgreSQL Persistence & Transactional Completion ---
 Hibernate: 
@@ -779,15 +206,12 @@ Hibernate:
     where
         c1_0.id=?
 Hibernate: 
-    update
-        cars 
-    set
-        brand=?,
-        model=?,
-        owner_id=?,
-        release_year=? 
-    where
-        vin_code=?
+    insert 
+    into
+        cars
+        (brand, model, owner_id, release_year, car_type, vin_code) 
+    values
+        (?, ?, ?, ?, 'CAR', ?)
 Hibernate: 
     insert 
     into
@@ -834,7 +258,7 @@ Hibernate:
         (order_id, car_vin_code) 
     values
         (?, ?)
-Order #24 saved to PostgreSQL. Base cost: 12000 UAH
+Order #1 saved to PostgreSQL. Base cost: 12000 UAH
 Hibernate: 
     select
         so1_0.id,
@@ -1170,7 +594,7 @@ Hibernate:
         (order_id, car_vin_code) 
     values
         (?, ?)
-Created Order #26 with initial version = 0
+Created Order #3 with initial version = 0
 Hibernate: 
     select
         so1_0.id,
@@ -1251,7 +675,7 @@ Hibernate:
             on o1_0.id=c1_1.owner_id 
     where
         c1_0.order_id=?
-[TX-1] Loaded Order #26 with version = 0
+[TX-2] Loaded Order #3 with version = 0
 Hibernate: 
     select
         j1_0.service_order_id,
@@ -1288,7 +712,7 @@ Hibernate:
             on o1_0.id=c1_1.owner_id 
     where
         c1_0.order_id=?
-[TX-2] Loaded Order #26 with version = 0
+[TX-1] Loaded Order #3 with version = 0
 Hibernate: 
     update
         service_orders 
@@ -1315,7 +739,7 @@ Hibernate:
         id=? 
         and version=?
 [TX-2] Expected optimistic lock conflict caught: ObjectOptimisticLockingFailureException
-Details: Row was updated or deleted by another transaction (or unsaved-value mapping was incorrect): [com.autoservice.domain.ServiceOrder#26]
+Details: Unexpected row count (expected row count 1 but was 0) [update service_orders set assigned_mechanic_id=?,completed_at=?,current_status=?,final_price=?,version=? where id=? and version=?] for entity [com.autoservice.domain.ServiceOrder with id '3']
 Hibernate: 
     select
         so1_0.id,
@@ -1374,7 +798,7 @@ Hibernate:
             on o1_0.id=c1_1.owner_id 
     where
         c1_0.order_id=?
-Final Order #26 status in DB: DIAGNOSED | version: 1
+Final Order #3 status in DB: DIAGNOSED | version: 1
 
 Hibernate: 
     insert 
@@ -1671,14 +1095,14 @@ Hibernate:
     where
         id=?
 ]]></system-out>
-    <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
-WARNING: A Java agent has been loaded dynamically (C:\Users\malev\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar)
+    <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\malev\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
 ]]></system-err>
   </testcase>
-  <testcase name="completeServiceOrder_updatesStatusPriceAndClientRepairsTransactionally" classname="com.autoservice.service.RepairOrderServiceIntegrationTest" time="0.058">
+  <testcase name="completeServiceOrder_updatesStatusPriceAndClientRepairsTransactionally" classname="com.autoservice.service.RepairOrderServiceIntegrationTest" time="0.052">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -2057,7 +1481,7 @@ Hibernate:
         id=?
 ]]></system-out>
   </testcase>
-  <testcase name="concurrentUpdate_whenTwoTransactionsModifySameOrder_throwsOptimisticLockingException" classname="com.autoservice.service.RepairOrderServiceIntegrationTest" time="0.047">
+  <testcase name="concurrentUpdate_whenTwoTransactionsModifySameOrder_throwsOptimisticLockingException" classname="com.autoservice.service.RepairOrderServiceIntegrationTest" time="0.084">
     <system-out><![CDATA[Hibernate: 
     insert 
     into
@@ -2436,7 +1860,7 @@ Hibernate:
         id=?
 ]]></system-out>
   </testcase>
-  <testcase name="saveAndLoadOrder_persistsInPostgreSQL" classname="com.autoservice.service.RepairOrderServiceIntegrationTest" time="0.034">
+  <testcase name="saveAndLoadOrder_persistsInDB" classname="com.autoservice.service.RepairOrderServiceIntegrationTest" time="0.049">
     <system-out><![CDATA[Hibernate: 
     insert 
     into

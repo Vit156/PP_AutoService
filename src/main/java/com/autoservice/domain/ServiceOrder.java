@@ -15,6 +15,7 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -23,15 +24,22 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
-import jakarta.persistence.Version;
-
 
 @Entity
 @Table(name = "service_orders")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@ToString(exclude = {"cars", "assignedMechanic", "jobs"})
 public class ServiceOrder {
 
+    @Setter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -56,18 +64,17 @@ public class ServiceOrder {
     @Column(name = "current_status", nullable = false, length = 50)
     private OrderStatus currentStatus;
 
+    @Setter
     @Column(name = "final_price", precision = 19, scale = 2)
     private BigDecimal finalPrice;
 
+    @Setter
     @Column(name = "completed_at")
     private LocalDateTime completedAt;
+
     @Version
     @Column(name = "version", nullable = false)
     private Long version;
-    protected ServiceOrder() {
-
-    }
-
 
     public ServiceOrder(Car car) {
         if (car == null) {
@@ -198,14 +205,6 @@ public class ServiceOrder {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public Car getCar() {
         if (cars.isEmpty()) {
             throw new IllegalStateException("Service order has no associated cars");
@@ -221,36 +220,12 @@ public class ServiceOrder {
         return Collections.unmodifiableList(cars);
     }
 
-    public Mechanic getAssignedMechanic() {
-        return assignedMechanic;
-    }
-
     public List<Job> getJobs() {
         return Collections.unmodifiableList(jobs);
     }
 
     public OrderStatus getStatus() {
         return currentStatus;
-    }
-
-    public BigDecimal getFinalPrice() {
-        return finalPrice;
-    }
-
-    public void setFinalPrice(BigDecimal finalPrice) {
-        this.finalPrice = finalPrice;
-    }
-
-    public LocalDateTime getCompletedAt() {
-        return completedAt;
-    }
-
-    public void setCompletedAt(LocalDateTime completedAt) {
-        this.completedAt = completedAt;
-    }
-
-    public Long getVersion() {
-        return version;
     }
 
     @Override

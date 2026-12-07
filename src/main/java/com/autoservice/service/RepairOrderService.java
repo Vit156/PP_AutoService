@@ -4,6 +4,7 @@ import com.autoservice.domain.OrderStatus;
 import com.autoservice.domain.ServiceOrder;
 import com.autoservice.pricing.PriceCalculator;
 import com.autoservice.repository.RepairOrderRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.autoservice.domain.Job;
@@ -13,14 +14,12 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
+@RequiredArgsConstructor
 public class RepairOrderService {
     private final RepairOrderRepository repairOrderRepository;
     private final PriceCalculator priceCalculator;
 
-    public RepairOrderService(RepairOrderRepository repairOrderRepository, PriceCalculator priceCalculator) {
-        this.repairOrderRepository = Objects.requireNonNull(repairOrderRepository, "RepairOrderRepository cannot be null");
-        this.priceCalculator = Objects.requireNonNull(priceCalculator, "PriceCalculator cannot be null");
-    }
+
 
     @Transactional
     public ServiceOrder saveOrder(ServiceOrder order) {

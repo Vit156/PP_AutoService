@@ -1,0 +1,4 @@
+com\autoservice\service\RepairOrderServiceIntegrationTest.class
+com\autoservice\pricing\PriceCalculatorTest.class
+com\autoservice\service\RepairOrderServiceTest.class
+com\autoservice\domain\ServiceOrderTest.class

@@ -12,6 +12,8 @@ import jakarta.persistence.InheritanceType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.*;
+
 import java.time.LocalDate;
 import java.util.Objects;
 
@@ -20,6 +22,10 @@ import java.util.Objects;
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "car_type", discriminatorType = DiscriminatorType.STRING)
 @DiscriminatorValue("CAR")
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@ToString(exclude = "owner")
 
 public class Car {
     private static final int FIRST_CAR_YEAR = 1886;
@@ -41,8 +47,6 @@ public class Car {
     @JoinColumn(name = "owner_id", nullable = false)
     private Client owner;
 
-    protected Car() {
-    }
 
     public Car(String vinCode, String model, String brand, int year, Client owner) {
         if (vinCode == null || vinCode.isBlank()) {
@@ -65,46 +69,6 @@ public class Car {
         this.model = model;
         this.brand = brand;
         this.year = year;
-        this.owner = owner;
-    }
-
-    public String getVinCode() {
-        return vinCode;
-    }
-
-    public void setVinCode(String vinCode) {
-        this.vinCode = vinCode;
-    }
-
-    public String getModel() {
-        return model;
-    }
-
-    public void setModel(String model) {
-        this.model = model;
-    }
-
-    public String getBrand() {
-        return brand;
-    }
-
-    public void setBrand(String brand) {
-        this.brand = brand;
-    }
-
-    public int getYear() {
-        return year;
-    }
-
-    public void setYear(int year) {
-        this.year = year;
-    }
-
-    public Client getOwner() {
-        return owner;
-    }
-
-    public void setOwner(Client owner) {
         this.owner = owner;
     }
 

@@ -14,6 +14,7 @@ import com.autoservice.repository.MechanicRepository;
 import com.autoservice.repository.RepairOrderRepository;
 import com.autoservice.service.AutoService;
 import com.autoservice.service.RepairOrderService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Component;
@@ -29,6 +30,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 @Component
+@RequiredArgsConstructor
 public class CarServiceDemo implements CommandLineRunner {
 
     private final RepairOrderService repairOrderService;
@@ -38,16 +40,6 @@ public class CarServiceDemo implements CommandLineRunner {
     private final RepairOrderRepository repairOrderRepository;
     private final TransactionTemplate transactionTemplate;
 
-    public CarServiceDemo(RepairOrderService repairOrderService, RepairOrderRepository repairOrderRepository,
-                          ClientRepository clientRepository, CarRepository carRepository,
-                          MechanicRepository mechanicRepository, TransactionTemplate transactionTemplate) {
-        this.repairOrderService = repairOrderService;
-        this.repairOrderRepository = repairOrderRepository;
-        this.clientRepository = clientRepository;
-        this.carRepository = carRepository;
-        this.mechanicRepository = mechanicRepository;
-        this.transactionTemplate = transactionTemplate;
-    }
 
     @Override
     public void run(String... args) {
