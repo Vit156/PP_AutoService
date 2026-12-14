@@ -2,9 +2,7 @@ package com.autoservice.pricing;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-
 import java.math.BigDecimal;
-
 import com.autoservice.domain.Car;
 import com.autoservice.domain.Client;
 import com.autoservice.domain.Job;
@@ -13,7 +11,9 @@ import com.autoservice.domain.Specialization;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.api.Tag;
 
+@Tag("unit")
 class PriceCalculatorTest {
     private final PriceCalculator priceCalculator = new PriceCalculator();
 

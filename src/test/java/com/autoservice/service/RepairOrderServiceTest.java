@@ -7,11 +7,9 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
-
 import com.autoservice.domain.Car;
 import com.autoservice.domain.Client;
 import com.autoservice.domain.Job;
@@ -26,8 +24,10 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import com.autoservice.pricing.PriceCalculator;
 import com.autoservice.repository.RepairOrderRepository;
+import org.junit.jupiter.api.Tag;
 
 @ExtendWith(MockitoExtension.class)
+@Tag("unit")
 class RepairOrderServiceTest {
 
     @Mock

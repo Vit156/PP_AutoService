@@ -1,0 +1,645 @@
+{
+  "info": {
+    "_postman_id": "8f4b2c1a-9d3e-4b5a-8c7d-1e2f3a4b5c6d",
+    "name": "Car Service System API (Lab 4)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+    { "key": "clientId", "value": "", "type": "string" },
+    { "key": "carVin", "value": "", "type": "string" },
+    { "key": "engineMechanicId", "value": "", "type": "string" },
+    { "key": "brakeMechanicId", "value": "", "type": "string" },
+    { "key": "orderId", "value": "", "type": "string" },
+    { "key": "job1Id", "value": "", "type": "string" },
+    { "key": "job2Id", "value": "", "type": "string" },
+    { "key": "negativeOrderId", "value": "", "type": "string" },
+    { "key": "busyTestOrderId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Реєстрація клієнтів, авто та механіків",
+      "item": [
+        {
+          "name": "1.1. Успішна реєстрація клієнта -> 201 Created",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('clientId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vitalik Malevych\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients"]
+            }
+          }
+        },
+        {
+          "name": "1.2. Валідація клієнта (порожнє ім'я) -> 400 Bad Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"   \"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients"]
+            }
+          }
+        },
+        {
+          "name": "1.3. Успішна реєстрація автомобіля -> 201 Created",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('carVin', pm.response.json().vinCode);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vinCode\": \"VIN-{{$timestamp}}\",\n  \"model\": \"Mustang\",\n  \"brand\": \"Ford\",\n  \"year\": 2021,\n  \"ownerId\": {{clientId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cars",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cars"]
+            }
+          }
+        },
+        {
+          "name": "1.4. Повторний VIN-код -> 409 Conflict",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vinCode\": \"{{carVin}}\",\n  \"model\": \"Civic\",\n  \"brand\": \"Honda\",\n  \"year\": 2022,\n  \"ownerId\": {{clientId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cars",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cars"]
+            }
+          }
+        },
+        {
+          "name": "1.5. Реєстрація таксі (Taxi) -> 201 Created",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vinCode\": \"TAXI-{{$timestamp}}\",\n  \"model\": \"Camry\",\n  \"brand\": \"Toyota\",\n  \"year\": 2022,\n  \"ownerId\": {{clientId}},\n  \"companyName\": \"Uklon\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/cars",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "cars"]
+            }
+          }
+        },
+        {
+          "name": "1.6. Реєстрація механіка (двигуни) -> 201 Created",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('engineMechanicId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Taras (Engine Specialist)\",\n  \"specializations\": [\"ENGINE_REPAIR\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/mechanics",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "mechanics"]
+            }
+          }
+        },
+        {
+          "name": "1.7. Реєстрація механіка (гальма) -> 201 Created",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('brakeMechanicId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ivan (Brake Specialist)\",\n  \"specializations\": [\"BRAKE_SYSTEM_REPAIR\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/mechanics",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "mechanics"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Повний життєвий цикл замовлення",
+      "item": [
+        {
+          "name": "2.1. Створення замовлення -> 201 Created",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('orderId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carVinCodes\": [\"{{carVin}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            }
+          }
+        },
+        {
+          "name": "2.2. Проведення діагностики -> 200 OK",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/diagnose",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "diagnose"]
+            }
+          }
+        },
+        {
+          "name": "2.3. Пакетне додавання робіт -> 204 No Content",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"name\": \"Major Engine Overhaul\",\n    \"specialization\": \"ENGINE_REPAIR\",\n    \"workCost\": 8000.00,\n    \"partsCost\": 3000.00\n  },\n  {\n    \"name\": \"Oil & Filter Replacement\",\n    \"specialization\": \"ENGINE_REPAIR\",\n    \"workCost\": 600.00,\n    \"partsCost\": 400.00\n  }\n]"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/jobs/batch",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "jobs", "batch"]
+            }
+          }
+        },
+        {
+          "name": "2.4. Отримання замовлення та ID робіт -> 200 OK",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const jobs = pm.response.json().jobs;",
+                  "pm.collectionVariables.set('job1Id', jobs[0].id);",
+                  "pm.collectionVariables.set('job2Id', jobs[1].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}"]
+            }
+          }
+        },
+        {
+          "name": "2.5. Погодження замовлення -> 200 OK",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "approve"]
+            }
+          }
+        },
+        {
+          "name": "2.6. Призначення механіка -> 200 OK",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mechanicId\": {{engineMechanicId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/assign-mechanic",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "assign-mechanic"]
+            }
+          }
+        },
+        {
+          "name": "2.7. Запуск замовлення в роботу -> 200 OK",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/start",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "start"]
+            }
+          }
+        },
+        {
+          "name": "2.8. Позначення роботи #1 виконаною -> 200 OK",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/jobs/{{job1Id}}/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "jobs", "{{job1Id}}", "complete"]
+            }
+          }
+        },
+        {
+          "name": "2.9. Позначення роботи #2 виконаною -> 200 OK",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/jobs/{{job2Id}}/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "jobs", "{{job2Id}}", "complete"]
+            }
+          }
+        },
+        {
+          "name": "2.10. Завершення замовлення (розрахунок ціни) -> 200 OK",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "complete"]
+            }
+          }
+        },
+        {
+          "name": "2.11. Список замовлень із фільтрацією та пагінацією -> 200 OK",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders?status=COMPLETED&page=0&size=5&sort=id,desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"],
+              "query": [
+                { "key": "status", "value": "COMPLETED" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "5" },
+                { "key": "sort", "value": "id,desc" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Негативні сценарії та бізнес-інваріанти",
+      "item": [
+        {
+          "name": "3.1. Зміна завершеного замовлення -> 409 Conflict",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Late extra work\",\n  \"specialization\": \"ENGINE_REPAIR\",\n  \"workCost\": 500.00,\n  \"partsCost\": 0.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/jobs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}", "jobs"]
+            }
+          }
+        },
+        {
+          "name": "3.2. Створення замовлення для негативних перевірок -> 201 Created",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('negativeOrderId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carVinCodes\": [\"{{carVin}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            }
+          }
+        },
+        {
+          "name": "3.3. Заборонений перехід стану (CREATED -> complete) -> 409 Conflict",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{negativeOrderId}}/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{negativeOrderId}}", "complete"]
+            }
+          }
+        },
+        {
+          "name": "3.4a. Діагностика перед спробою погодити порожнє замовлення -> 200 OK",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{negativeOrderId}}/diagnose",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{negativeOrderId}}", "diagnose"]
+            }
+          }
+        },
+        {
+          "name": "3.4b. Погодження порожнього замовлення без робіт -> 409 Conflict",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{negativeOrderId}}/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{negativeOrderId}}", "approve"]
+            }
+          }
+        },
+        {
+          "name": "3.5a. Додавання роботи до замовлення -> 201 Created",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Diagnostic check\",\n  \"specialization\": \"ENGINE_REPAIR\",\n  \"workCost\": 400.00,\n  \"partsCost\": 0.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{negativeOrderId}}/jobs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{negativeOrderId}}", "jobs"]
+            }
+          }
+        },
+        {
+          "name": "3.5b. Погодження замовлення з роботою -> 200 OK",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{negativeOrderId}}/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{negativeOrderId}}", "approve"]
+            }
+          }
+        },
+        {
+          "name": "3.5c. Запуск замовлення без механіка -> 409 Conflict",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{negativeOrderId}}/start",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{negativeOrderId}}", "start"]
+            }
+          }
+        },
+        {
+          "name": "3.6. Призначення механіка без потрібної спеціалізації -> 409 Conflict",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mechanicId\": {{brakeMechanicId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{negativeOrderId}}/assign-mechanic",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{negativeOrderId}}", "assign-mechanic"]
+            }
+          }
+        },
+        {
+          "name": "3.7. Призначення вільного механіка -> 200 OK",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mechanicId\": {{engineMechanicId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{negativeOrderId}}/assign-mechanic",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{negativeOrderId}}", "assign-mechanic"]
+            }
+          }
+        },
+        {
+          "name": "3.8a. Створення третього замовлення -> 201 Created",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('busyTestOrderId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carVinCodes\": [\"{{carVin}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            }
+          }
+        },
+        {
+          "name": "3.8b. Призначення зайнятого механіка -> 409 Conflict",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mechanicId\": {{engineMechanicId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{busyTestOrderId}}/assign-mechanic",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{busyTestOrderId}}", "assign-mechanic"]
+            }
+          }
+        },
+        {
+          "name": "3.9. Запит неіснуючого замовлення -> 404 Not Found",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "999999"]
+            }
+          }
+        },
+        {
+          "name": "3.10. Порушення ліміту пагінації (size > 50) -> 400 Bad Request",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders?page=0&size=51",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "51" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

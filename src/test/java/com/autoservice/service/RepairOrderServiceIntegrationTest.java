@@ -1,5 +1,8 @@
 package com.autoservice.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.autoservice.domain.Car;
 import com.autoservice.domain.Client;
 import com.autoservice.domain.Job;
@@ -7,16 +10,11 @@ import com.autoservice.domain.Mechanic;
 import com.autoservice.domain.OrderStatus;
 import com.autoservice.domain.ServiceOrder;
 import com.autoservice.domain.Specialization;
+import com.autoservice.integration.AbstractPostgresIntegrationTest;
 import com.autoservice.repository.CarRepository;
 import com.autoservice.repository.ClientRepository;
 import com.autoservice.repository.MechanicRepository;
 import com.autoservice.repository.RepairOrderRepository;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
-import org.springframework.transaction.support.TransactionTemplate;
-
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
@@ -26,13 +24,18 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @SpringBootTest
-class RepairOrderServiceIntegrationTest {
+@Tag("integration")
+class RepairOrderServiceIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Autowired
     private RepairOrderService repairOrderService;
@@ -52,9 +55,18 @@ class RepairOrderServiceIntegrationTest {
     @Autowired
     private TransactionTemplate transactionTemplate;
 
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    @BeforeEach
+    void cleanDatabase() {
+        jdbcTemplate.execute(
+                "TRUNCATE TABLE jobs, service_order_cars, service_orders, mechanic_specializations, mechanics, cars, clients RESTART IDENTITY CASCADE"
+        );
+    }
+
     @Test
     void saveAndLoadOrder_persistsInDB() {
-        // Given
         Client client = clientRepository.save(new Client("Integration Test Client"));
         Car car = carRepository.save(new Car("VIN-" + UUID.randomUUID(), "Accord", "Honda", 2021, client));
 
@@ -62,27 +74,19 @@ class RepairOrderServiceIntegrationTest {
         order.diagnoseOrder();
         order.addJob(new Job("Oil Change", Specialization.ENGINE_REPAIR, new BigDecimal("600"), new BigDecimal("900")));
 
-        // When
         ServiceOrder savedOrder = repairOrderService.saveOrder(order);
         assertNotNull(savedOrder.getId(), "PostgreSQL must generate order ID");
 
         ServiceOrder loadedOrder = repairOrderService.getOrderById(savedOrder.getId());
 
-        // Then
         assertEquals(savedOrder.getId(), loadedOrder.getId());
         assertEquals(OrderStatus.DIAGNOSED, loadedOrder.getStatus());
         assertEquals(1, loadedOrder.getJobs().size());
         assertEquals("Oil Change", loadedOrder.getJobs().get(0).getName());
-
-        // Cleanup
-        repairOrderRepository.deleteById(savedOrder.getId());
-        carRepository.deleteById(car.getVinCode());
-        clientRepository.deleteById(client.getId());
     }
 
     @Test
     void completeServiceOrder_updatesStatusPriceAndClientRepairsTransactionally() {
-        // Given
         Client client = clientRepository.save(new Client("Completion Test Client"));
         Car car = carRepository.save(new Car("VIN-" + UUID.randomUUID(), "Camry", "Toyota", 2022, client));
         Mechanic mechanic = mechanicRepository.save(
@@ -101,10 +105,8 @@ class RepairOrderServiceIntegrationTest {
         ServiceOrder savedOrder = repairOrderService.saveOrder(order);
         Long orderId = savedOrder.getId();
 
-        // When
         BigDecimal commercialPrice = repairOrderService.completeServiceOrder(orderId);
 
-        // Then
         ServiceOrder completedOrder = repairOrderService.getOrderById(orderId);
         Client updatedClient = clientRepository.findById(client.getId()).orElseThrow();
 
@@ -113,17 +115,10 @@ class RepairOrderServiceIntegrationTest {
         assertEquals(new BigDecimal("1500.00"), commercialPrice);
         assertEquals(new BigDecimal("1500.00"), completedOrder.getFinalPrice());
         assertEquals(1L, updatedClient.getCompletedRepairs());
-
-        // Cleanup
-        repairOrderRepository.deleteById(orderId);
-        mechanicRepository.deleteById(mechanic.getId());
-        carRepository.deleteById(car.getVinCode());
-        clientRepository.deleteById(client.getId());
     }
 
     @Test
     void addJobsBatch_whenOneJobIsNull_rollsBackEntireBatch() {
-        // Given
         Client client = clientRepository.save(new Client("Rollback Test Client"));
         Car car = carRepository.save(new Car("VIN-" + UUID.randomUUID(), "Civic", "Honda", 2023, client));
 
@@ -134,25 +129,17 @@ class RepairOrderServiceIntegrationTest {
 
         Job validJob = new Job("Diagnostics", Specialization.ENGINE_REPAIR, new BigDecimal("400"), BigDecimal.ZERO);
 
-        // When
         assertThrows(
                 IllegalArgumentException.class,
                 () -> repairOrderService.addJobsBatch(orderId, Arrays.asList(validJob, null))
         );
 
-        // Then
         ServiceOrder reloadedOrder = repairOrderService.getOrderById(orderId);
         assertEquals(0, reloadedOrder.getJobs().size(), "None of the jobs from the failed batch should be persisted");
-
-        // Cleanup
-        repairOrderRepository.deleteById(orderId);
-        carRepository.deleteById(car.getVinCode());
-        clientRepository.deleteById(client.getId());
     }
 
     @Test
     void concurrentUpdate_whenTwoTransactionsModifySameOrder_throwsOptimisticLockingException() throws Exception {
-        // Given
         Client client = clientRepository.save(new Client("Optimistic Lock Client"));
         Car car = carRepository.save(new Car("VIN-" + UUID.randomUUID(), "Model 3", "Tesla", 2023, client));
         ServiceOrder savedOrder = repairOrderService.saveOrder(new ServiceOrder(car));
@@ -162,7 +149,6 @@ class RepairOrderServiceIntegrationTest {
         CountDownLatch bothLoaded = new CountDownLatch(2);
         CountDownLatch tx1Committed = new CountDownLatch(1);
         try (ExecutorService executor = Executors.newFixedThreadPool(2)) {
-            // When: TX-1 reads version 0 and commits first (version -> 1)
             Future<?> tx1 = executor.submit(() -> transactionTemplate.executeWithoutResult(status -> {
                 ServiceOrder order1 = repairOrderRepository.findById(orderId).orElseThrow();
                 bothLoaded.countDown();
@@ -175,7 +161,6 @@ class RepairOrderServiceIntegrationTest {
                 repairOrderRepository.saveAndFlush(order1);
             }));
 
-            // TX-2 also reads version 0, waits until TX-1 commits, then tries to update stale version 0
             Future<?> tx2 = executor.submit(() -> transactionTemplate.executeWithoutResult(status -> {
                 ServiceOrder order2 = repairOrderRepository.findById(orderId).orElseThrow();
                 bothLoaded.countDown();
@@ -192,24 +177,12 @@ class RepairOrderServiceIntegrationTest {
             tx1.get();
             tx1Committed.countDown();
 
-            ExecutionException exception = assertThrows(
-                    ExecutionException.class,
-                    tx2::get
-            );
-
-            // Then
-            assertEquals(
-                    ObjectOptimisticLockingFailureException.class,
-                    exception.getCause().getClass()
-            );
+            ExecutionException exception = assertThrows(ExecutionException.class, tx2::get);
+            assertEquals(ObjectOptimisticLockingFailureException.class, exception.getCause().getClass());
 
             ServiceOrder reloaded = repairOrderService.getOrderById(orderId);
             assertEquals(OrderStatus.DIAGNOSED, reloaded.getStatus());
             assertEquals(1L, reloaded.getVersion());
-        } finally {
-            repairOrderRepository.deleteById(orderId);
-            carRepository.deleteById(car.getVinCode());
-            clientRepository.deleteById(client.getId());
         }
     }
 }

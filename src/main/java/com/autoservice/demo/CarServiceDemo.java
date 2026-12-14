@@ -16,6 +16,7 @@ import com.autoservice.service.AutoService;
 import com.autoservice.service.RepairOrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -30,6 +31,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 @Component
+@Profile("demo")
 @RequiredArgsConstructor
 public class CarServiceDemo implements CommandLineRunner {
 
